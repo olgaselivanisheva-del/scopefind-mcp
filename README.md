@@ -4,6 +4,18 @@ Find remote residential rendering providers for US interior design studios. Comp
 
 [Directory and docs](https://scopefind-pilot.up.railway.app/#docs) · [Schemas](https://scopefind-pilot.up.railway.app/api) · [Official registry](https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/0.5.0)
 
+## Try a live search
+
+[Run the MCP example in your browser](https://scopefind-pilot.up.railway.app/?utm_source=github&utm_medium=readme#docs) or call `search_text` with this input.
+
+```json
+{"query":"Kitchen rendering, 1 room, 2 views, $400"}
+```
+
+Check `parsed` before using the results. The pilot has 1 fixed package, 19 indicative prices and 91 providers requiring a quote. A per-view starting price may exceed the budget once multiple views are included. Confirm the full project total with the provider.
+
+[Share a search that did not work](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) using a fictional example, the expected result and the result you saw. Issues are public. Leave out personal details, client names and files.
+
 ## Connect
 
 Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp with no key. For clients that support remote servers, add the endpoint in the connector settings.
@@ -18,7 +30,7 @@ The example requests two views of one room with a $400 budget. It prints the mat
 
 ## Tools
 
-- search_text accepts short English or Russian briefs. Try {"query":"Kitchen rendering, 1 room, 2 views, $400"}. Check parsed values and answer any follow-up question. Use offset 10 for the second page of unpriced listings. The pilot indexes 100 providers.
+- search_text accepts short English or Russian briefs. Try {"query":"Kitchen rendering, 1 room, 2 views, $400"}. Check parsed values and answer any follow-up question. Use offset 10 for the second page of unpriced listings. The pilot indexes 111 providers.
 - search_capabilities filters packages and estimates. Inquiries require separate confirmation of both scope and price.
 - verify_offer reads the stored source and returns available links. It does not check live capacity.
 - request_quote records anonymous interest and returns a draft with contact instructions. Sending it is a separate manual step.
