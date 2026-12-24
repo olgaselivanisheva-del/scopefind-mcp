@@ -17,6 +17,6 @@ await rpc('notifications/initialized',{},true)
 console.log((await rpc('tools/list')).tools.map(t=>t.name))
 const call=async(name,args)=>JSON.parse((await rpc('tools/call',{name,arguments:args})).content[0].text)
 const matches=await call('search_capabilities',{category:'residential_interior_rendering',client:'design studio',market:'US',rooms:1,views:2,onsite:false,budgetUSD:400,plan:true,finishes:true})
-console.log({packages:matches.results.map(x=>x.offer.provider),estimates:matches.estimates.map(x=>x.provider),inquiryOnly:matches.inquiries.length})
+console.log({packages:matches.results.map(x=>x.offer.provider),estimates:matches.estimates.map(x=>x.provider),inquiryOnly:matches.inquiryCount})
 for(const x of matches.results) console.log(await call('verify_offer',{id:x.offer.id}))
 
