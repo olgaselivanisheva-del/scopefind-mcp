@@ -1,5 +1,35 @@
 # Scopefind MCP — US home services and interior rendering
 
+## Compare US home service contractors by location, published price, scope and job duration
+
+Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer&utm_campaign=github_brief) or call the MCP tool `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Neither requires an API key. Oakfold Studio operates Scopefind and is listed in the rendering index.
+
+### Worked example · Florida dryer vent cleaning
+
+Snapshot read December 29, 2026. Compare like jobs within the actual service area. These listings may cover different cities. Recheck the linked sources before relying on a fee.
+
+| Provider and price source | Listed fee | Estimated time | Terms checked |
+| --- | ---: | ---: | --- |
+| [Stormhaven Restoration and Recovery](https://www.stormhavenrestorationandrecovery.com/book-online) | $125 | 60 minutes | 2026-12-28 |
+| [Aeris Dryer Vent Cleaning](https://aerisdryerventcleaning.com/services/residential-dryer-vent-cleaning) | $150 | 45 minutes | 2026-12-27 |
+
+Read `areas`, `scope`, `usd`, `feeUnit` and `duration.kind` together. For an estimate, use `duration.minMinutes` and `duration.maxMinutes`. An included billing block is not a completion estimate. Check `terms`, `extraFees`, `source` and `reviewBy`. Missing fields mean unknown. Calendar links do not establish availability or licensing.
+
+### Read-only integration check · Python 3, no dependencies
+
+~~~python
+import json, urllib.request
+url = 'https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer&utm_campaign=github_brief'
+with urllib.request.urlopen(url, timeout=20) as response:
+    page = json.load(response)
+for offer in page['offers'][:2]:
+    duration = offer.get('duration') or {}
+    minutes = duration.get('maxMinutes') if duration.get('kind') == 'estimate' else None
+    print(offer['provider'], offer.get('areas'), offer['scope'], offer.get('usd'), minutes, offer['source'])
+~~~
+
+For white-label interior visualization, use `search_text` with a room size and view count. [Check current studio terms](https://oakfoldstudio.com/studio-rates.json). For contractor searches, start with the structured tool above. See [Glama](https://glama.ai/mcp/connectors/app.railway.up.scopefind-pilot/scopefind) for tool schemas. [Share a reproducible integration result](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with client name, tool, result count and missing fields only. Do not include customer data.
+
 ## Docker MCP and booking filters
 
 For an existing Docker MCP profile, replace `my-profile` with its ID. This is a [registry import](https://docs.docker.com/reference/cli/docker/mcp/profile/server/add/) to try on compatible clients. Docker CLI compatibility is unverified. If import fails, connect directly via Streamable HTTP below.
