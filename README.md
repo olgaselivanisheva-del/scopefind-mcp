@@ -1,41 +1,47 @@
-# Scopefind MCP
+# Scopefind MCP — US home services and interior rendering
 
-Find remote residential rendering providers for US interior design studios. Compare package prices separately from starting rates and unpriced listings. Oakfold Studio operates the pilot and appears as an owner listing.
+Compare posted fees, service areas, job scope and reported time. Oakfold Studio operates this directory and is an owner listing. No API key, signup or booking required.
 
-[Directory and docs](https://scopefind-pilot.up.railway.app/#docs) · [Schemas](https://scopefind-pilot.up.railway.app/api) · [Official registry](https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/0.5.0)
-
-## Try a live search
-
-[Run the MCP example in your browser](https://scopefind-pilot.up.railway.app/?utm_source=github&utm_medium=readme#docs) or call `search_text` with this input.
-
-```json
-{"query":"Kitchen rendering, 1 room, 2 views, $400"}
-```
-
-Check `parsed` before using the results. The pilot has 1 fixed package, 49 indicative prices and 85 providers requiring a quote. A per-view starting price may exceed the budget once multiple views are included. Confirm the full project total with the provider.
-
-[Share a search that did not work](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) using a fictional example, the expected result and the result you saw. Issues are public. Leave out personal details, client names and files.
+[Developer guide](https://scopefind-pilot.up.railway.app/home-services-api?utm_campaign=github_mcp) · [Price index](https://scopefind-pilot.up.railway.app/prices) · [JSON schema and tools](https://scopefind-pilot.up.railway.app/api) · [Registry](https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/latest)
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp with no key. For clients that support remote servers, add the endpoint in the connector settings.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.200. The Registry release can lag behind the hosted service.
 
-When following a search, pass the returned `searchRef` to `verify_offer` and `request_quote` to keep the link to the original search. The random reference travels to the Oakfold form. The customer decides whether to send it.
+## US home services
 
-## Read-only demo
+Call search_home_services with `{"fiveChecks":true,"service":"dryer","state":"FL"}`. Check the actual city and service area. ZIP coverage is limited. An included hour is not a promised completion time. Missing fees, license records and exclusions are unknown. Verify terms and availability with the provider.
 
-Run with Node.js 20 or later. No packages to install.
+[Live JSON](https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer) · [Python 3 example](https://scopefind-pilot.up.railway.app/examples/prices.py)
 
-    node scopefind.mjs
+~~~python
+import json, urllib.request
+with urllib.request.urlopen('https://scopefind-pilot.up.railway.app/prices.json', timeout=20) as response:
+    rows = json.load(response)['rows']
+for row in rows:
+    if row['medianUSD'] is not None:
+        print(row['scope'], row['medianUSD'], row['positiveFees'])
+~~~
 
-The example requests two views of one room with a $400 budget. It prints the matching packages, indicative options and number of unpriced providers, then checks the source of each package. Availability must be confirmed by the studio.
+Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
-## Tools
+## Interior rendering
 
-- search_text accepts short English or Russian briefs. Try {"query":"Kitchen rendering, 1 room, 2 views, $400"}. Check parsed values and answer any follow-up question. Use offset 10 for the second page of unpriced listings. The pilot indexes 135 providers.
-- search_capabilities filters packages and estimates. Inquiries require separate confirmation of both scope and price.
-- verify_offer reads the stored source and returns available links. It does not check live capacity.
-- request_quote records anonymous interest and returns a draft with contact instructions. Sending it is a separate manual step.
-- report_outcome records feedback. Signals are unverified.
+[Node.js MCP example](https://scopefind-pilot.up.railway.app/examples/search.mjs) or run the included demo with Node.js 20+ using `node scopefind.mjs`.
 
-Use the last two tools only with explicit consent. Do not send contact details or confidential project files. Tool names, access channel and anonymous events are logged. Hosting infrastructure also processes HTTP metadata. The shared pilot limit is 180 requests per minute. Wait 60 seconds after HTTP 429.
+~~~js
+const response = await fetch('https://scopefind-pilot.up.railway.app/api/search_text?utm_campaign=github_mcp', {
+  method: 'POST', headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({query: 'Kitchen rendering, 150 sq ft, 1 room, 3 views, white label for a US interior design studio'})
+})
+if (!response.ok) throw Error(response.statusText)
+console.log(await response.json())
+~~~
+
+Check parsed inputs and distinguish fixed packages from per-view estimates and unpriced listings. search_text accepts English and Russian. search_capabilities filters offers. verify_offer returns stored evidence, not live capacity. Pass searchRef to verification and quote tools to preserve attribution through the Oakfold form.
+
+## Consent and feedback
+
+request_quote records interest and creates a draft. report_outcome records unverified feedback. Use both only with explicit consent. Customers choose whether to send requests. Tool names, access channel and anonymous events are logged. Hosting infrastructure also processes HTTP metadata. Shared pilot limit 180 requests per minute. Wait 60 seconds after HTTP 429.
+
+[Report an issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with a fictional query, expected and actual results. Keep personal information, client names and project files out of public issues and test requests.
