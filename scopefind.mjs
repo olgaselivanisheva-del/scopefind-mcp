@@ -22,21 +22,31 @@ const call=async(name,args)=>{
  return JSON.parse(result.content[0].text)
 }
 // node scopefind.mjs FL dryer   or   node scopefind.mjs TX plumbing
+// node scopefind.mjs FL dryer --area "Boca Raton"
 const state=(process.argv[2]||'FL').toUpperCase()
-const key=process.argv.slice(3).join(' ').trim().toLowerCase()||'dryer'
+const args=process.argv.slice(3)
+const sep=args.indexOf('--area')
+const key=args.slice(0,sep<0?args.length:sep).join(' ').trim().toLowerCase()||'dryer'
+const area=sep<0?'':args.slice(sep+1).join(' ').trim()
+if(sep>=0&&(area.length<2||area.length>64)) throw Error('Provide a city or listed area after --area')
 const field=['trade','service'].find(k=>fields[k]?.enum?.includes(key))
 if(!fields.state.enum.includes(state)||!field) throw Error('Use a state code and a key from /prices.json, or the plumbing trade')
-const local=await call('search_home_services',{state,[field]:key,fiveChecks:true})
-if (!Array.isArray(local.offers)) throw Error(local.question || 'Check service and state')
-console.log({state,[field]:key,count:local.count,notice:local.count?'Compare scope and area before fees.':'No matching listing. Ask about another area or service.'})
+const query={state,[field]:key,fiveChecks:true}
+const all=await call('search_home_services',query)
+const listedAreas=[...new Set(all.offers.flatMap(o=>o.areas))].sort()
+console.log({state,[field]:key,listedAreas})
+const local=area?await call('search_home_services',{...query,area}):all
+console.log({area,count:local.count,notice:local.count?'Confirm address and scope with provider.':'No exact listing. Do not infer city coverage from a region.'})
 for(const o of local.offers.slice(0,5)) console.log({
   provider:o.provider, areas:o.areas, job:o.scope, usd:o.usd, unit:o.feeUnit,
   duration:o.duration, terms:o.terms, extras:o.extraFees, source:o.source, reviewBy:o.reviewBy
 })
-// Separate demonstration. No budget cap or preferred provider.
+// With no arguments, also run the separate rendering example.
+if(process.argv.length===2) {
 const matches=await call('search_text',{query:'Three renders for a 150 sq ft kitchen for my US design studio. White label.'})
 console.log({status:matches.status,assumptions:matches.assumptions,startingRates:matches.estimates.length,inquiryOnly:matches.inquiryCount})
 for(const {offer:o,missing} of matches.results) console.log({
   provider:o.provider,relationship:o.relationship,usd:o.usd,views:o.views,
   rounds:o.revisionRounds,includes:o.includes,missing,source:o.source,availability:o.availability
 })
+}
