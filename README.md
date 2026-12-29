@@ -1,5 +1,7 @@
 # Scopefind MCP — US home services and interior rendering
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-olgaselivanisheva-del-scopefind-mcp-b11bfb00/badge.svg)](https://www.tensorblock.co/mcp/servers/github-olgaselivanisheva-del-scopefind-mcp-b11bfb00)
+
 ## Compare US home service contractors by location, published price, scope and job duration
 
 Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer&utm_campaign=github_brief) or call the MCP tool `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Neither requires an API key. Oakfold Studio operates Scopefind and is listed in the rendering index.
