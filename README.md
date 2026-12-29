@@ -11,7 +11,7 @@ Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveCheck
 
 | If the customer needs | First call | Check before presenting results |
 | --- | --- | --- |
-| Local work | `search_home_services` with state and service | Area, job scope, extras, exclusions and date of evidence |
+| Local work | `list_service_areas` then `search_home_services` with the selected area | Area, job scope, extras, exclusions and date of evidence |
 | A rendering partner | `search_text` with room area and total views | Compare fixed totals separately from estimates and unpriced listings |
 | Two free layout concepts | `free_room_layouts` | Eligibility and scope. No 3D images or construction drawings are promised by this offer |
 
@@ -19,9 +19,11 @@ Search does not book an appointment. Never send a brief without the customer's e
 
 ### Find contractors by city and trade
 
-Call `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Read the distinct values of `offers[].areas` to discover the listed city, county and regional names. The Node example prints these as `listedAreas`. For plumbing across job types use `{"state":"TX","trade":"plumbing","fiveChecks":true}` and compare the actual scopes before comparing prices.
+1. Discover coverage with the read-only MCP tool `list_service_areas` or POST the same JSON to `/api/list_service_areas`. Supply a state, plus an optional service or trade. No provider lookup is needed to list areas. Use `{"state":"FL","service":"dryer","fiveChecks":true}` to see the areas for the example below. For a broader trade use `{"state":"TX","trade":"plumbing","fiveChecks":true}`.
+2. Read `areas[].area` and `areas[].count`. The Florida example returns Boca Raton, Central Florida and Palm Beach County with one listing each. Three named areas cover two offers. Check `offersCount` because a provider can serve multiple areas. Labels include cities, counties and regions.
+3. Pass the exact selected name as `area` to `search_home_services` with the original filters. If the requested city is absent, ask before widening the search.
 
-Repeat with `{"state":"FL","service":"dryer","area":"Boca Raton","fiveChecks":true}` or run `node scopefind.mjs FL dryer --area "Boca Raton"`. The area filter matches a complete listed name, ignoring case. ZIP matches are limited to explicitly listed ZIP codes. Never infer that a regional label covers a specific address.
+For example, call `search_home_services` with `{"state":"FL","service":"dryer","area":"Boca Raton","fiveChecks":true}` or run `node scopefind.mjs FL dryer --area "Boca Raton"`. The area filter matches a complete listed name, ignoring case. ZIP matches are limited to explicitly listed ZIP codes. Never infer that a regional label covers a specific address.
 
 | Live sample | Expected matches on December 29, 2026 | Interpretation |
 | --- | ---: | --- |
@@ -67,7 +69,7 @@ For an existing Docker MCP profile, replace `my-profile` with its ID. This is a 
 docker mcp profile server add my-profile --server "https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/latest"
 ```
 
-As of 0.10.204, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
+As of 0.10.205, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
 
 Compare posted fees, service areas, job scope and reported time. Oakfold Studio operates this directory and is an owner listing. No API key, signup or booking required.
 
@@ -75,7 +77,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.204. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.205. The Registry release can lag behind the hosted service.
 
 ## US home services
 
