@@ -17,6 +17,20 @@ Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveCheck
 
 Search does not book an appointment. Never send a brief without the customer's explicit approval.
 
+### Find contractors by city and trade
+
+Call `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Read the distinct values of `offers[].areas` to discover the listed city, county and regional names. The Node example prints these as `listedAreas`. For plumbing across job types use `{"state":"TX","trade":"plumbing","fiveChecks":true}` and compare the actual scopes before comparing prices.
+
+Repeat with `{"state":"FL","service":"dryer","area":"Boca Raton","fiveChecks":true}` or run `node scopefind.mjs FL dryer --area "Boca Raton"`. The area filter matches a complete listed name, ignoring case. ZIP matches are limited to explicitly listed ZIP codes. Never infer that a regional label covers a specific address.
+
+| Live sample | Expected matches on December 29, 2026 | Interpretation |
+| --- | ---: | --- |
+| [Florida](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&fiveChecks=true) | 2 | Two different service areas |
+| [Boca Raton](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&area=Boca%20Raton&fiveChecks=true) | 1 | Aeris lists this city. Confirm the full address before booking |
+| [Miami](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&area=Miami&fiveChecks=true) | 0 | No exact city match in this sample. Ask before widening the search |
+
+For HTTP results, follow `next` until it is null to collect every page. For the MCP call with filters, read the returned offers directly. The area list reflects this directory's coverage and may include regions as well as cities.
+
 ### Worked example · Florida dryer vent cleaning
 
 Snapshot read December 29, 2026. Compare like jobs within the actual service area. These listings may cover different cities. Recheck the linked sources before relying on a fee.
