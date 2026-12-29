@@ -14,14 +14,21 @@ async function rpc(method,params={},notify=false) {
 const hello = await rpc('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'scopefind-example',version:'1.0.0'}})
 version=hello.protocolVersion
 await rpc('notifications/initialized',{},true)
-console.log((await rpc('tools/list')).tools.map(t=>t.name))
-const call=async(name,args)=>JSON.parse((await rpc('tools/call',{name,arguments:args})).content[0].text)
+const {tools}=await rpc('tools/list')
+const fields=tools.find(t=>t.name==='search_home_services').inputSchema.properties
+const call=async(name,args)=>{
+ const result=await rpc('tools/call',{name,arguments:args})
+ if(result.isError) throw Error(result.content[0].text)
+ return JSON.parse(result.content[0].text)
+}
 // node scopefind.mjs FL dryer   or   node scopefind.mjs TX plumbing
-const [, , state='FL', service='dryer'] = process.argv
-if (!/^[A-Z]{2}$/.test(state) || !/^[a-z_]{2,40}$/.test(service)) throw Error('Use a state code and service key from /prices.json')
-const local=await call('search_home_services',{state,service,fiveChecks:true})
+const state=(process.argv[2]||'FL').toUpperCase()
+const key=process.argv.slice(3).join(' ').trim().toLowerCase()||'dryer'
+const field=['trade','service'].find(k=>fields[k]?.enum?.includes(key))
+if(!fields.state.enum.includes(state)||!field) throw Error('Use a state code and a key from /prices.json, or the plumbing trade')
+const local=await call('search_home_services',{state,[field]:key,fiveChecks:true})
 if (!Array.isArray(local.offers)) throw Error(local.question || 'Check service and state')
-console.log({state,service,count:local.count,notice:'Confirm the actual service area and all fees before comparing.'})
+console.log({state,[field]:key,count:local.count,notice:local.count?'Compare scope and area before fees.':'No matching listing. Ask about another area or service.'})
 for(const o of local.offers.slice(0,5)) console.log({
   provider:o.provider, areas:o.areas, job:o.scope, usd:o.usd, unit:o.feeUnit,
   duration:o.duration, terms:o.terms, extras:o.extraFees, source:o.source, reviewBy:o.reviewBy
