@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.railway.up.scopefind-pilot/scopefind",
-  "description": "Compare US home services and interior rendering by location, scope and published price.",
-  "version": "0.10.201",
+  "description": "Compare US home contractors and 3D studios by location, scope, published price and duration.",
+  "version": "0.10.204",
   "websiteUrl": "https://scopefind-pilot.up.railway.app",
   "remotes": [
     {
