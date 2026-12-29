@@ -61,6 +61,14 @@ for offer in page['offers'][:2]:
 
 For white-label interior visualization, use `search_text` with a room size and view count. [Check current studio terms](https://oakfoldstudio.com/studio-rates.json). For contractor searches, start with the structured tool above. See [Glama](https://glama.ai/mcp/connectors/app.railway.up.scopefind-pilot/scopefind) for tool schemas. [Share a reproducible integration result](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with client name, tool, result count and missing fields only. Do not include customer data.
 
+## Browse service categories and evidence
+
+Use the [service directory](https://scopefind-pilot.up.railway.app/services) or [category index as JSON](https://scopefind-pilot.up.railway.app/services.json). Follow a category, then a provider URL. Append `.json` to a provider path for coverage, conditions and sources. Coverage is limited to the named areas. Confirm availability and licensing with the provider.
+
+For remote work, open [interior visualization](https://scopefind-pilot.up.railway.app/services/interior-rendering) or [the structured comparison](https://scopefind-pilot.up.railway.app/services/interior-rendering.json). Compare a fixed service fee only with a matching scope. A reference price can be per view, room or package. Quote-only entries do not have a known total.
+
+Example — [a 150 ft² room](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json?ft2=150) with three 4K views. The Visual fee is $199 and Pro is $269 before applicable tax. In the 121–250 ft² tier both include building the 3D model from a measured plan. The editable file is excluded. Oakfold Studio operates Scopefind. Confirm the start date, capacity and payment in writing.
+
 ## Docker MCP and booking filters
 
 For an existing Docker MCP profile, replace `my-profile` with its ID. This is a [registry import](https://docs.docker.com/reference/cli/docker/mcp/profile/server/add/) to try on compatible clients. Docker CLI compatibility is unverified. If import fails, connect directly via Streamable HTTP below.
@@ -69,7 +77,7 @@ For an existing Docker MCP profile, replace `my-profile` with its ID. This is a 
 docker mcp profile server add my-profile --server "https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/latest"
 ```
 
-As of 0.10.205, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
+As of 0.10.206, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
 
 Compare posted fees, service areas, job scope and reported time. Oakfold Studio operates this directory and is an owner listing. No API key, signup or booking required.
 
@@ -77,7 +85,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.205. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.206. The Registry release can lag behind the hosted service.
 
 ## US home services
 
