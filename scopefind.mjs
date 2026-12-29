@@ -32,10 +32,9 @@ if(sep>=0&&(area.length<2||area.length>64)) throw Error('Provide a city or liste
 const field=['trade','service'].find(k=>fields[k]?.enum?.includes(key))
 if(!fields.state.enum.includes(state)||!field) throw Error('Use a state code and a key from /prices.json, or the plumbing trade')
 const query={state,[field]:key,fiveChecks:true}
-const all=await call('search_home_services',query)
-const listedAreas=[...new Set(all.offers.flatMap(o=>o.areas))].sort()
-console.log({state,[field]:key,listedAreas})
-const local=area?await call('search_home_services',{...query,area}):all
+const coverage=await call('list_service_areas',query)
+console.log({state,[field]:key,listedAreas:coverage.areas,offersCount:coverage.offersCount})
+const local=await call('search_home_services',area?{...query,area}:query)
 console.log({area,count:local.count,notice:local.count?'Confirm address and scope with provider.':'No exact listing. Do not infer city coverage from a region.'})
 for(const o of local.offers.slice(0,5)) console.log({
   provider:o.provider, areas:o.areas, job:o.scope, usd:o.usd, unit:o.feeUnit,
