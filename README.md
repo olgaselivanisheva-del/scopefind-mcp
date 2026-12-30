@@ -1,5 +1,7 @@
 # Scopefind MCP — US home services and interior rendering
 
+[Developer guide](https://scopefind-pilot.up.railway.app/home-services-api) · [Privacy and logged events](./PRIVACY.md) · [Technical support](mailto:hello@oakfoldstudio.com) · [Report a reproducible issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues)
+
 **Try a rendering brief** · Download [compare-room.mjs](./compare-room.mjs) and run `node compare-room.mjs 150 3` with Node.js 20+. The numbers specify room area in square feet and total views. The example uses MCP directly without a key or dependencies. It separates package prices from reference rates and gives source links for manual review. No provider is contacted. Oakfold Studio operates the directory and is listed in the results.
 
 Use `node compare-room.mjs 150 3 --smoke` for automated checks. Normal runs use the public `github_mcp` campaign tag. To report a mismatch, open a GitHub issue with the two numbers, expected outcome and source URL. Omit customer details, private plans and search identifiers.
@@ -89,7 +91,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.208. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.209. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -109,6 +111,10 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.209
+
+All eight MCP tools now have display titles. Their identifiers, argument schemas and action hints stay the same. Six tools are read-only. Drafting a quote request and recording feedback require explicit consent.
 
 ### Version 0.10.208
 
