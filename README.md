@@ -1,5 +1,9 @@
 # Scopefind MCP — US home services and interior rendering
 
+**Try a rendering brief** · Download [compare-room.mjs](./compare-room.mjs) and run `node compare-room.mjs 150 3` with Node.js 20+. The numbers specify room area in square feet and total views. The example uses MCP directly without a key or dependencies. It separates package prices from reference rates and gives source links for manual review. No provider is contacted. Oakfold Studio operates the directory and is listed in the results.
+
+Use `node compare-room.mjs 150 3 --smoke` for automated checks. Normal runs use the public `github_mcp` campaign tag. To report a mismatch, open a GitHub issue with the two numbers, expected outcome and source URL. Omit customer details, private plans and search identifiers.
+
 ## Compare US home service contractors by location, published price, scope and job duration
 
 Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer&utm_campaign=github_brief) or call the MCP tool `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Neither requires an API key. Oakfold Studio operates Scopefind and is listed in the rendering index.
@@ -126,3 +130,4 @@ Check parsed inputs and distinguish fixed packages from per-view estimates and u
 request_quote records interest and creates a draft. report_outcome records unverified feedback. Use both only with explicit consent. Customers choose whether to send requests. Tool names, access channel and anonymous events are logged. Hosting infrastructure also processes HTTP metadata. Shared pilot limit 180 requests per minute. Wait 60 seconds after HTTP 429.
 
 [Report an issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with a fictional query, expected and actual results. Keep personal information, client names and project files out of public issues and test requests.
+
