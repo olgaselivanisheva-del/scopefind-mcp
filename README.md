@@ -89,7 +89,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.207. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.208. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -109,6 +109,12 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.208
+
+For a fixed-package summary, call `search_text` with `{"query":"White label kitchen rendering, 1 room 150 sq ft 3 views","compact":true}`. The optional compact response includes complete packages, counts of reference rates and inquiries, and a disclosure. Repeat with `compact:false` or omit the flag for full data. An advertised unit price is not the price of an entire project.
+
+[Four-field example](https://scopefind-pilot.up.railway.app/home-services-api) · Read the fee, included work, location and estimated time on site from a [provider record](https://scopefind-pilot.up.railway.app/providers/fl-aeris-dryer-vent-cleaning.json). Compare with the [provider source](https://aerisdryerventcleaning.com/services/residential-dryer-vent-cleaning) and check exclusions before recommending. This example does not confirm availability.
 
 ### Version 0.10.207
 
