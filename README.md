@@ -81,7 +81,7 @@ For an existing Docker MCP profile, replace `my-profile` with its ID. This is a 
 docker mcp profile server add my-profile --server "https://registry.modelcontextprotocol.io/v0/servers/app.railway.up.scopefind-pilot%2Fscopefind/versions/latest"
 ```
 
-As of 0.10.206, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
+As of 0.10.207, start with `search_home_services` and `{}` for ten results, or use `{"bookingOnly":true}` for [public booking links](https://scopefind-pilot.up.railway.app/brief?bookingOnly=true). Opening a calendar does not confirm availability. Check live slots with the provider and get explicit consent before booking.
 
 Compare posted fees, service areas, job scope and reported time. Oakfold Studio operates this directory and is an owner listing. No API key, signup or booking required.
 
@@ -89,7 +89,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local providers and 135 rendering providers at release 0.10.206. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.207. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -109,6 +109,34 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.207
+
+For a design studio serving a US residential project, call `search_text` with a brief of 3–2,000 characters, including the room size and number of views when known. A budget is optional. For incomplete briefs, show the follow-up question and preserve the missing fields. A quote-only result is not a fixed fee. Confirm the area rather than guessing it. Never send client names, contact information or project files. Use `profileURL` for citations and `reviewURL` when available for a buyer to review their room size, view count and referral before choosing whether to proceed.
+
+### Optional compact result for your agent
+
+[Download compact-rendering.mjs](./compact-rendering.mjs) and run `node compact-rendering.mjs fourth` with Node.js 20+. This sample only reads public data. It requires no API key or dependencies. Try `kitchen`, `missing`, and `cap` for controls. To use it after calling the MCP tool in your own client:
+
+~~~js
+import {compactRendering} from './compact-rendering.mjs'
+
+// result is the successful MCP search_text result for a studio rendering request.
+if (result.isError) throw new Error('Review the original tool error')
+const full = JSON.parse(result.content[0].text)
+const forModel = compactRendering(full)
+~~~
+
+Run the helper locally after the tool returns. The server still sends the full response. Keep it available for inspection. Pass the shorter object to the model for fixed-package questions. It retains all fixed packages, evidence, limitations and the operator relationship. It reports counts for reference rates and custom quotes. Use the full response when the user requests those providers. Do not rank providers using only package counts or assume the cheapest listing is best.
+
+| Test case | Expected behavior with the December 30, 2026 rates |
+| --- | --- |
+| 150 sq ft kitchen, three views | Visual $199 before tax, final on working day three with timely feedback |
+| Same kitchen, four views | [Visual $248, Pro $318](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json?ft2=150&views=4), final on working day four with timely feedback |
+| Four views, $247 cap | No matching fixed package in this sample |
+| No floor area | Ask for area before pricing the package |
+
+The rendering directory currently has one area-based package provider, 49 providers with reference rates and 85 requiring quotes. The package provider, Oakfold Studio, operates this service. There is no live availability feed. The fourth view adds $49 and one working day. Modeling from a measured plan is expressly included for 121–250 sq ft. Confirm it for other sizes. Request separate written terms for an NDA or a copyright assignment.
 
 For a US studio requesting three white-label images of one 150 sq ft kitchen, the owner listing returned a $199 Visual package before tax on December 29, 2026. It includes modeling from a measured plan, three 3840 × 2160 images and two revision rounds. The editable model is excluded. Ask for the area when missing. A single fixed-price result cannot establish the lowest price in the market. [Check current scope and terms](https://oakfoldstudio.com/pro).
 
@@ -130,4 +158,3 @@ Check parsed inputs and distinguish fixed packages from per-view estimates and u
 request_quote records interest and creates a draft. report_outcome records unverified feedback. Use both only with explicit consent. Customers choose whether to send requests. Tool names, access channel and anonymous events are logged. Hosting infrastructure also processes HTTP metadata. Shared pilot limit 180 requests per minute. Wait 60 seconds after HTTP 429.
 
 [Report an issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with a fictional query, expected and actual results. Keep personal information, client names and project files out of public issues and test requests.
-
