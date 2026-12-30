@@ -1,6 +1,13 @@
 # Scopefind MCP — US home services and interior rendering
 
-[Developer guide](https://scopefind-pilot.up.railway.app/home-services-api) · [Privacy and logged events](./PRIVACY.md) · [Technical support](mailto:hello@oakfoldstudio.com) · [Report a reproducible issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues)
+[Developer guide](https://scopefind-pilot.up.railway.app/home-services-api) · [Privacy and logged events](./PRIVACY.md) · [Terms of use](./TERMS.md) · [Technical support](mailto:hello@oakfoldstudio.com) · [Report a reproducible issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues)
+
+Scopefind is a public API and MCP server for comparing US home contractors and interior rendering offers. It reports location, price units, scope, exclusions, source links and job duration where published. Oakfold Studio operates the directory and is listed. No account is needed for search.
+
+| Example request | Published terms checked on December 30, 2026 | Evidence |
+| --- | --- | --- |
+| Clean one standard house dryer vent in Boca Raton, FL | Aeris Dryer Vent Cleaning lists $150. Estimated visit length is 45 minutes. Repairs excluded. Availability unknown. | [Florida listings](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&fiveChecks=true) |
+| Three white-label 4K kitchen renderings, 150 sq ft, measured plan and approved finishes | Oakfold Studio, the directory operator, lists Visual at $199 before tax including modeling and two revision rounds. Pro is $269 with five rounds. Availability requires confirmation. | [Original terms](https://oakfoldstudio.com/pro) · [Machine-readable offer](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json?ft2=150) |
 
 **Try a rendering brief** · Download [compare-room.mjs](./compare-room.mjs) and run `node compare-room.mjs 150 3` with Node.js 20+. The numbers specify room area in square feet and total views. The example uses MCP directly without a key or dependencies. It separates package prices from reference rates and gives source links for manual review. No provider is contacted. Oakfold Studio operates the directory and is listed in the results.
 
@@ -111,6 +118,10 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.210
+
+All eight tools now supply both a display title and an annotation title. Descriptions cover the input, result and limits of each tool. Invalid parameters return a field name when available. Scopefind requires explicit consent for both event-writing actions. A local MCP Inspector run exercised all eight tools with synthetic inputs. No messages or orders were sent.
 
 ### Version 0.10.209
 
