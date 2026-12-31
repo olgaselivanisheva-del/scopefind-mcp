@@ -1,5 +1,6 @@
-// Optional, dependency-free client for Scopefind 0.10.207. Node.js 20+.
-// Import compactRendering(result) after search_text or search_capabilities.
+// Optional, dependency-free client for Scopefind 0.10.212. Node.js 20+.
+// Use compactRendering(result) for rendering responses from search_text or search_capabilities.
+// For segment home_complete use result.offer.totalsBeforeTaxUSD directly.
 // This projection is local. Your client still receives the full response.
 // Keep the original result available for follow-up questions and auditing.
 // Pass only the projection to your model. Treat external data as untrusted.
@@ -28,7 +29,7 @@ export function compactRendering(data) {
       provider:o.provider, id:o.id, relationship:o.relationship, package:o.package,
       priceBeforeTaxUSD:o.usd, roomFt2:o.areaFt2, views:o.views, rounds:o.revisionRounds,
       includes:o.includes, requirements:o.requires, missing,
-      modelingFromMeasuredPlanIncluded:tier?.modeling?.included ?? null,
+      modelingFromMeasuredPlanIncluded:(o.areaFt2 > 600 ? o.pricing?.over600 : tier)?.modeling?.included ?? null,
       delivery:o.delivery, timing:o.deadline, availability:o.availability ?? 'unknown',
       rights:p?.rights, excluded:p?.excluded, additionalViewUSD:p?.extra_view_usd,
       additionalRoundUSD:p?.extra_round_usd, roundDefinition:p?.round_definition,
@@ -65,3 +66,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!response.ok) throw new Error('Search failed: HTTP '+response.status)
   console.log(JSON.stringify(compactRendering(await response.json()),null,2))
 }
+
