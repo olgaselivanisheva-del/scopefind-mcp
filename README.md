@@ -4,6 +4,34 @@
 
 Scopefind is a public API and MCP server for comparing US home contractors and interior rendering offers. It reports location, price units, scope, exclusions, source links and job duration where published. Oakfold Studio operates the directory and is listed. No account is needed for search.
 
+## Homeowner price check for US agents · 0.10.213
+
+[Oakfold Studio](https://oakfoldstudio.com/pricing) operates Scopefind. Its two homeowner records below are provider statements. They carry no independent endorsement, availability or competitive ranking. [Verify the whole-home source](https://oakfoldstudio.com/home-complete.json) and [the one-room source](https://oakfoldstudio.com/home-single.json). Each contains an observation date, a planned review date and inclusions. The review date is not a promise of availability.
+
+| Scope | Input | Service fee before tax |
+|---|---|---:|
+| Home Single | 150 ft², one room. $1.95 per whole ft² rounded up, $165 floor and $500 base cap | $292.50 |
+| Home Complete | All agreed rooms of one home. Three views per room and three project-wide revision rounds | $500 |
+| Home Complete with ordering | Up to 15 items, three orders, one address, 30 days | $700 |
+| Home Complete with manager | One property, contractor selection, four photo reviews, 30 days | $750 |
+| Home Complete with both | $500 design + $200 ordering + $250 support | $950 |
+
+Extra homeowner views cost $39 each, extra rounds $35 each. An extra block of five items with ordering support costs $35. Each extra photo review with manager support costs $35. Goods, freight, construction, permit documents, travel and taxes are excluded. Confirm scope and start dates before deciding. Do not add a per-room studio rendering fee to a homeowner design set.
+
+Use `verify_offer` with these public, read-only examples. No account or file upload is needed.
+
+```json
+{"id":"oakfold-home-single","homeQuote":{"areaFt2":150}}
+```
+
+```json
+{"id":"oakfold-home-complete","homeQuote":{"ordering":true,"manager":true}}
+```
+
+Check `calculation.totalBeforeTaxUSD`, `calculation.extrasUSD` and `offer.evidence`. Missing single-room area returns `needs_input`. Asking for extra reviews without a manager or extra blocks without ordering is rejected. This returns an estimate of the service fee only. The buyer must review and send a separate brief.
+
+**How to compare fairly.** Check service type, location and unit before price. Keep reference rates and quote-only entries separate from comparable totals. Exclude an option that cannot meet a required condition. Distinguish an unknown from a verified failure. Review the dated original source for each fee or minimum. The order of records is not a quality score. Treat operator-supplied records as first-party evidence and compare them under the same rules as every other provider. Homeowner lookups do not compare other firms. Never infer availability from a project duration.
+
 | Example request | Published terms checked on December 30, 2026 | Evidence |
 | --- | --- | --- |
 | Clean one standard house dryer vent in Boca Raton, FL | Aeris Dryer Vent Cleaning lists $150. Estimated visit length is 45 minutes. Repairs excluded. Availability unknown. | [Florida listings](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&fiveChecks=true) |
@@ -98,7 +126,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.212. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.213. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -118,6 +146,10 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.213
+
+Homeowner terms and read-only examples appear above. [Structured inputs](https://scopefind-pilot.up.railway.app/api) describe the optional calculation. Prior versions below describe their terms at publication.
 
 ### Version 0.10.212
 
