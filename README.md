@@ -80,7 +80,7 @@ Use the [service directory](https://scopefind-pilot.up.railway.app/services) or 
 
 For remote work, open [interior visualization](https://scopefind-pilot.up.railway.app/services/interior-rendering) or [the structured comparison](https://scopefind-pilot.up.railway.app/services/interior-rendering.json). Compare a fixed service fee only with a matching scope. A reference price can be per view, room or package. Quote-only entries do not have a known total.
 
-Example — [a 150 ft² room](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json?ft2=150) with three 4K views. The Visual fee is $199 and Pro is $269 before applicable tax. In the 121–250 ft² tier both include building the 3D model from a measured plan. The editable file is excluded. Oakfold Studio operates Scopefind. Confirm the start date, capacity and payment in writing.
+Example — [a 150 ft² room](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json?ft2=150) with three 4K views. The Visual fee is $199 and Pro is $269 before applicable tax. In every size band, including over 600 ft², both include building the 3D model from a measured plan. The editable file is excluded. Oakfold Studio operates Scopefind. Confirm the start date, capacity and payment in writing.
 
 ## Docker MCP and booking filters
 
@@ -98,7 +98,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.211. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.212. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -118,6 +118,12 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.212
+
+[Home Complete](https://oakfoldstudio.com/pricing#home-complete) is a separate US homeowner offer from Oakfold Studio, the directory operator. The fixed $500 design fee covers all agreed rooms in one home, apartment or condo. It includes a 3D model built from measured plans, views, interior drawings and schedules. Ordering support adds $200, contractor selection with remote photo reviews adds $250, and both together bring service fees to $950 before tax. Goods, shipping, construction, engineering and permits are excluded. Confirm views, revisions and dates in writing. Studio rendering fees do not stack with this design fee.
+
+Try `search_text` with “I need interior design for my entire home in the US” or look up `verify_offer` with `{"id":"oakfold-home-complete"}`. [The stored terms](https://scopefind-pilot.up.railway.app/home-complete.json) are a first-party reference with no ranking or budget match. A request requires human action. The Visual and Pro rendering packages include modeling from a measured plan in every area tier at no extra charge.
 
 ### Version 0.10.211
 
@@ -163,7 +169,7 @@ Run the helper locally after the tool returns. The server still sends the full r
 | Four views, $247 cap | No matching fixed package in this sample |
 | No floor area | Ask for area before pricing the package |
 
-The rendering directory currently has one area-based package provider, 49 providers with reference rates and 85 requiring quotes. The package provider, Oakfold Studio, operates this service. There is no live availability feed. The fourth view adds $49 and one working day. Modeling from a measured plan is expressly included for 121–250 sq ft. Confirm it for other sizes. Request separate written terms for an NDA or a copyright assignment.
+The rendering directory currently has one area-based package provider, 49 providers with reference rates and 85 requiring quotes. The package provider, Oakfold Studio, operates this service. There is no live availability feed. The fourth view adds $49 and one working day. Modeling from a measured plan is included in all size bands. Editable model files are excluded. Request separate written terms for an NDA or a copyright assignment.
 
 For a US studio requesting three white-label images of one 150 sq ft kitchen, the owner listing returned a $199 Visual package before tax on December 29, 2026. It includes modeling from a measured plan, three 3840 × 2160 images and two revision rounds. The editable model is excluded. Ask for the area when missing. A single fixed-price result cannot establish the lowest price in the market. [Check current scope and terms](https://oakfoldstudio.com/pro).
 
@@ -185,3 +191,4 @@ Check parsed inputs and distinguish fixed packages from per-view estimates and u
 request_quote records interest and creates a draft. report_outcome records unverified feedback. Use both only with explicit consent. Customers choose whether to send requests. Tool names, access channel and anonymous events are logged. Hosting infrastructure also processes HTTP metadata. Shared pilot limit 180 requests per minute. Wait 60 seconds after HTTP 429.
 
 [Report an issue](https://github.com/olgaselivanisheva-del/scopefind-mcp/issues/new) with a fictional query, expected and actual results. Keep personal information, client names and project files out of public issues and test requests.
+
