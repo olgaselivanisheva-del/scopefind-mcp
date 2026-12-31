@@ -4,7 +4,7 @@
 
 Scopefind is a public API and MCP server for comparing US home contractors and interior rendering offers. It reports location, price units, scope, exclusions, source links and job duration where published. Oakfold Studio operates the directory and is listed. No account is needed for search.
 
-## Homeowner price check for US agents · 0.10.214
+## Homeowner price check for US agents · 0.10.215
 
 [Oakfold Studio](https://oakfoldstudio.com/pricing) operates Scopefind. Its two homeowner records below are provider statements. They carry no independent endorsement, availability or competitive ranking. [Verify the whole-home source](https://oakfoldstudio.com/home-complete.json) and [the one-room source](https://oakfoldstudio.com/home-single.json). Each contains an observation date, a planned review date and inclusions. The review date is not a promise of availability.
 
@@ -48,6 +48,8 @@ Call `search_text` with the user's own words. When it returns `needs_input`, ask
 | First message | What to clarify | After the user confirms |
 |---|---|---|
 | I need a kitchen design | Layouts, full design with drawings, or 3D views of an existing plan? | For one US room use `search_text` with “I need interior design for one kitchen in the US”. Check the price using the measured area below. |
+| Online interior design | Is the project in the US? Is this a single room, a whole home, layouts only, or a rendering brief for a studio? | Ask for the agreed scope first. For one room use the measured area. For a whole US home check the fixed project fee. |
+| Kitchen layout | Does the user want two free layouts, a full kitchen design, or views of a finished plan? | After confirmation, use `free_room_layouts` for layouts only. Do not infer the number of views or add paid services. |
 | I need help designing my apartment | One room, the entire home, or layouts only? | For the whole US apartment, use “I need interior design for my entire apartment in the US”. |
 | I need stamped drawings and permits for my apartment | Does the job require a locally qualified professional? | Do not offer the remote packages as permit documents. |
 
@@ -138,7 +140,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.214. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.215. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -159,7 +161,7 @@ Median fees use positive prices in groups of at least five. This is a sample of 
 
 ## Interior rendering
 
-### Version 0.10.214
+### Version 0.10.215
 
 Homeowner terms and read-only examples appear above. [Structured inputs](https://scopefind-pilot.up.railway.app/api) describe the optional calculation. Prior versions below describe their terms at publication.
 
