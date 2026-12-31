@@ -4,7 +4,7 @@
 
 Scopefind is a public API and MCP server for comparing US home contractors and interior rendering offers. It reports location, price units, scope, exclusions, source links and job duration where published. Oakfold Studio operates the directory and is listed. No account is needed for search.
 
-## Homeowner price check for US agents · 0.10.215
+## Homeowner price check for US agents · 0.10.216
 
 [Oakfold Studio](https://oakfoldstudio.com/pricing) operates Scopefind. Its two homeowner records below are provider statements. They carry no independent endorsement, availability or competitive ranking. [Verify the whole-home source](https://oakfoldstudio.com/home-complete.json) and [the one-room source](https://oakfoldstudio.com/home-single.json). Each contains an observation date, a planned review date and inclusions. The review date is not a promise of availability.
 
@@ -56,6 +56,14 @@ Call `search_text` with the user's own words. When it returns `needs_input`, ask
 A homeowner record marked `reference_only` is a first-party offer from Oakfold Studio, the directory operator. It does not establish a market ranking. Confirm the included deliverables, dates, fees and taxes before any commitment. Never contact a provider on the user's behalf from a search result.
 
 ## Compare US home service contractors by location, published price, scope and job duration
+
+### Verify one local listing by ID
+
+1. Call `search_home_services` with `{"state":"FL","service":"dryer","area":"Boca Raton","fiveChecks":true}`.
+2. Take the exact `id` from the matched offer. For example, call `verify_offer` with `{"id":"fl-aeris-dryer-vent-cleaning"}`. The ID also appears in the [public search response](https://scopefind-pilot.up.railway.app/brief?state=FL&service=dryer&area=Boca%20Raton&fiveChecks=true). Never construct an ID from a business name.
+3. Check the returned provider, service area, fee unit, exclusions, source, check date and review date. A listing may expire. If there is no ID or a saved ID is rejected, repeat the search and review the current source. Do not reuse the previous fee. The local service fee may exclude extras. Availability still requires confirmation. Omit `homeQuote` for local work.
+
+Both calls are read-only. They never message the provider or book an appointment.
 
 Use the [public JSON API](https://scopefind-pilot.up.railway.app/brief?fiveChecks=true&state=FL&service=dryer&utm_campaign=github_brief) or call the MCP tool `search_home_services` with `{"state":"FL","service":"dryer","fiveChecks":true}`. Neither requires an API key. Oakfold Studio operates Scopefind and is listed in the rendering index.
 
@@ -140,7 +148,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.215. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.216. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -161,7 +169,7 @@ Median fees use positive prices in groups of at least five. This is a sample of 
 
 ## Interior rendering
 
-### Version 0.10.215
+### Version 0.10.216
 
 Homeowner terms and read-only examples appear above. [Structured inputs](https://scopefind-pilot.up.railway.app/api) describe the optional calculation. Prior versions below describe their terms at publication.
 
