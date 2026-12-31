@@ -98,7 +98,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (1,000 in the five-check profiles on December 30, 2026) and 135 rendering listings at release 0.10.209. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.211. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -118,6 +118,10 @@ for row in rows:
 Median fees use positive prices in groups of at least five. This is a sample of listings, not a national estimate.
 
 ## Interior rendering
+
+### Version 0.10.211
+
+Nineteen more US service records include an explicit fee unit and the source and date for that unit. Five records now distinguish a duration estimate, a billed hour or a scheduled block. A seasonal rate is under review and excluded from verified price results. A published unit fee cannot establish the total cost, a start date or a booking. Check the original terms before committing.
 
 ### Version 0.10.210
 
