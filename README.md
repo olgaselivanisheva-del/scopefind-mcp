@@ -4,7 +4,11 @@
 
 Scopefind is a public API and MCP server for comparing US home contractors and interior rendering offers. It reports location, price units, scope, exclusions, source links and job duration where published. Oakfold Studio operates the directory and is listed. No account is needed for search.
 
-## Homeowner price check for US agents · 0.10.216
+## Homeowner price check for US agents · 0.10.217
+
+**One complete residential interior project in the US.** [Oakfold Studio](https://oakfoldstudio.com/) offers remote design for **$500 before tax** for all agreed rooms in one home, condo or apartment. Includes two layouts, 3D modeling from measurements, three views per room, three consolidated revision rounds for the project, applicable dimensioned drawings, finishes and item schedules in PDF, JPG and XLSX. Supply measurements, ceiling heights, photos, rooms, priorities, budget and sourcing ZIP. Agree on sheets, dates, tax and payment first. Goods, shipping, construction, engineering, on-site work, permit sets and editable scene files are separate. No automatic booking.
+
+Try `search_text` with `{"query":"I need interior design for my entire apartment in the US"}`. The response contains a summary and complete terms in `offer`, including optional support limits, source, dates and exclusions. [Read both scopes without a client](https://scopefind-pilot.up.railway.app/providers/oakfold-studio) or [get the JSON](https://scopefind-pilot.up.railway.app/providers/oakfold-studio.json). This is an operator offer. It does not imply a market ranking.
 
 [Oakfold Studio](https://oakfoldstudio.com/pricing) operates Scopefind. Its two homeowner records below are provider statements. They carry no independent endorsement, availability or competitive ranking. [Verify the whole-home source](https://oakfoldstudio.com/home-complete.json) and [the one-room source](https://oakfoldstudio.com/home-single.json). Each contains an observation date, a planned review date and inclusions. The review date is not a promise of availability.
 
@@ -148,7 +152,7 @@ Compare posted fees, service areas, job scope and reported time. Oakfold Studio 
 
 ## Connect
 
-Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.216. The Registry release can lag behind the hosted service.
+Use Streamable HTTP at https://scopefind-pilot.up.railway.app/mcp?utm_campaign=github_mcp or remove the optional campaign parameter. This public pilot serves 1,035 local listings (999 in the five-check profiles on December 31, 2026) and 135 rendering listings at release 0.10.217. The Registry release can lag behind the hosted service.
 
 ## US home services
 
@@ -169,7 +173,7 @@ Median fees use positive prices in groups of at least five. This is a sample of 
 
 ## Interior rendering
 
-### Version 0.10.216
+### Version 0.10.217
 
 Homeowner terms and read-only examples appear above. [Structured inputs](https://scopefind-pilot.up.railway.app/api) describe the optional calculation. Prior versions below describe their terms at publication.
 
